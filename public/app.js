@@ -20,7 +20,12 @@ const closeScannerBtn = document.getElementById('close-scanner-btn');
 const scannerVideo = document.getElementById('scanner-video');
 const scannerStatus = document.getElementById('scanner-status');
 
+// Paste your NMVTIS/history-report affiliate URL here (use {vin} as placeholder), e.g.:
+// const HISTORY_AFFILIATE_URL = 'https://www.vinaudit.com/vin-search?vin={vin}&aid=YOUR_ID';
+const HISTORY_AFFILIATE_URL = '';
+
 const RECENT_KEY = 'vinverify_recent';
+const historyCtaBtn = document.getElementById('history-cta-btn');
 let scannerStream = null;
 let scannerTimer = null;
 const kpiRecalls = document.getElementById('kpi-recalls');
@@ -302,6 +307,13 @@ async function lookupVin(vin) {
     const label = titleParts.length > 0 ? titleParts.join(' ') : data.vin;
     saveRecent(data.vin, label);
     window.history.replaceState(null, '', `?vin=${encodeURIComponent(data.vin)}`);
+
+    if (HISTORY_AFFILIATE_URL) {
+      historyCtaBtn.href = HISTORY_AFFILIATE_URL.replace('{vin}', encodeURIComponent(data.vin));
+      historyCtaBtn.target = '_blank';
+      historyCtaBtn.rel = 'noopener noreferrer sponsored';
+      historyCtaBtn.textContent = 'Check Full History Report →';
+    }
 
     resultsSection.classList.remove('hidden');
     resultsSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
